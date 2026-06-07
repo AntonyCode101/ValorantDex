@@ -18,6 +18,12 @@ export default {
     }
   },
 
+  watch: {
+    busca() {
+      this.paginaAtual = 1
+    },
+  },
+
   async mounted() {
     await this.listarAgents()
   },
@@ -80,25 +86,45 @@ export default {
 </script>
 
 <template>
-  <div class="container">
-    <h1>ValorantDex</h1>
+  <nav class="navbar navbar-dark bg-dark mb-4 rounded">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">
+        ValorantDex
+      </span>
+    </div>
+  </nav>
+  <div class="container py-4">
+    <h1 class="text-center mb-4 titulo">
+      ValorantDex
+    </h1>
 
-    <input
-      v-model="busca"
-      placeholder="Pesquisar agente..."
-      class="busca"
-    />
-
-    <div class="grid">
-      <AgentsCard
-        v-for="agent in agentesPaginados"
-        :key="agent.uuid"
-        :agent="agent"
-      />
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-6">
+        <input
+          v-model="busca"
+          placeholder="Pesquisar agente..."
+          class="form-control busca"
+        />
+      </div>
     </div>
 
-    <div class="paginacao">
-      <button @click="paginaAnterior">
+    <div class="row g-4">
+      <div
+        class="col-lg-3 col-md-4 col-sm-6"
+        v-for="agent in agentesPaginados"
+        :key="agent.uuid"
+      >
+        <AgentsCard :agent="agent" />
+      </div>
+    </div>
+
+    <div
+      class="d-flex justify-content-center align-items-center gap-3 mt-5"
+    >
+      <button
+        class="btn btn-outline-danger"
+        @click="paginaAnterior"
+      >
         Anterior
       </button>
 
@@ -106,7 +132,10 @@ export default {
         Página {{ paginaAtual }} de {{ totalPaginas }}
       </span>
 
-      <button @click="proximaPagina">
+      <button
+        class="btn btn-danger"
+        @click="proximaPagina"
+      >
         Próxima
       </button>
     </div>
@@ -114,26 +143,28 @@ export default {
 </template>
 
 <style scoped>
-.container {
-  padding: 2rem;
-}
-
 .busca {
-  width: 300px;
-  padding: 10px;
-  margin-bottom: 20px;
+  background-color: #1b2733;
+  color: white;
+  border: 1px solid #ff4655;
 }
 
-.grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+.busca::placeholder {
+  color: #b0b0b0;
+}
+.container {
+  min-height: 100vh;
+  max-width: 1400px;
 }
 
-.paginacao {
-  margin-top: 20px;
-  display: flex;
-  gap: 20px;
-  align-items: center;
+body {
+  background-color: #0f1923;
+}
+
+.titulo {
+  color: #ff4655;
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 4px;
 }
 </style>

@@ -23,37 +23,58 @@ export default {
 </script>
 
 <template>
-  <div class="card">
+  <div class="card h-100 shadow border-0">
     <img
       :src="agent.displayIcon"
       :alt="agent.displayName"
-      class="imagem"
+      class="card-img-top imagem"
     />
 
-    <h3>{{ agent.displayName }}</h3>
+    <div class="card-body text-center">
+      <h5 class="card-title text-white">
+        {{ agent.displayName }}
+      </h5>
 
-    <p>
-      {{ agent.role?.displayName }}
-    </p>
+      <p class="card-text text-light">
+        {{ agent.role?.displayName }}
+      </p>
 
-    <button @click="detalhes">
-      Ver detalhes
-    </button>
+      <button
+        class="btn btn-danger"
+        @click="detalhes"
+      >
+        Ver detalhes
+      </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .card {
-  width: 220px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  padding: 1rem;
-  text-align: center;
+  width: 100%;
+  background: #16202b;
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
 }
 
 .imagem {
-  width: 120px;
-  height: 120px;
+  height: 180px;
   object-fit: contain;
+  padding: 10px;
+}
+
+.card-title {
+  font-weight: bold;
+  color: white;
+}
+
+.card-text {
+  color: #d1d5db;
 }
 </style>
